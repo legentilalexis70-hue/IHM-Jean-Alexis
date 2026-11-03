@@ -1,0 +1,51 @@
+import Image from 'next/image';
+
+export interface AlimentAttribute {
+  label: string;
+  value: string;
+}
+
+interface AlimentProps {
+  name: string;
+  imageSrc?: string;
+  imageAlt?: string;
+  attributes: AlimentAttribute[];
+}
+
+export default function Aliment({
+  name,
+  imageSrc,
+  imageAlt,
+  attributes,
+}: AlimentProps) {
+  return (
+    <article className="flex aspect-square w-full max-w-72 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+      <div className="relative min-h-0 flex-1 bg-gray-100">
+        {imageSrc ? (
+          <Image
+            src={imageSrc}
+            alt={imageAlt ?? name}
+            fill
+            sizes="(max-width: 768px) 100vw, 288px"
+            className="object-cover"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center px-4 text-center text-sm text-gray-500">
+            Image de l’aliment à ajouter
+          </div>
+        )}
+      </div>
+      <div className="shrink-0 p-4">
+        <h2 className="truncate text-lg font-semibold text-gray-900">{name}</h2>
+        <dl className="mt-2 space-y-1">
+          {attributes.map(({ label, value }) => (
+            <div key={label} className="flex justify-between gap-3 text-sm">
+              
+              <dd className="text-right font-medium text-gray-800">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </article>
+  );
+}
