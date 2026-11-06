@@ -1,0 +1,65 @@
+import Image from 'next/image';
+import Link from 'next/link';
+
+export default function Page() {
+  return (
+    <main className="flex min-h-screen">
+      <div className="relative min-h-screen w-1/2">
+        <Image
+          src="/fond_connexion.png"
+          alt=""
+          fill
+          priority
+          sizes="50vw"
+          className="object-cover"
+        />
+      </div>
+      <div className="flex min-h-screen w-1/2 flex-col items-center justify-center gap-6 p-16 pb-28">
+        <section className="flex w-full max-w-md items-center justify-center rounded-2xl border-4 border-green-800 bg-transparent p-4">
+          <h1 className="text-center text-2xl font-semibold text-green-800">
+            Connectez vous
+          </h1>
+        </section>
+        <form className="flex w-full max-w-md flex-col gap-4">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="username" className="text-sm text-green-800">
+              Nom d'utilisateur ou email
+            </label>
+            <input
+              id="username"
+              type="text"
+              name="username"
+              className="w-full border border-green-800 bg-white px-4 py-2 text-green-900"
+            />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="password" className="text-sm text-green-800">
+              Mot de passe
+            </label>
+            <input
+              id="password"
+              type="password"
+              name="password"
+              className="w-full border border-green-800 bg-white px-4 py-2 text-green-900"
+            />
+            <p className="self-end text-sm text-blue-800">
+              Mot de passe oublié
+            </p>
+          </div>
+        </form>
+        <Link
+         href="/connexion/creation"
+         className="rounded-full bg-green-800 px-6 py-3 font-bold text-white">
+          Connexion
+        </Link>
+        <div className="flex flex-col items-center gap-2">
+            <p className="text-sm text-black">Nouveau ici ?</p>
+            <Link
+                href="/connexion/creation"
+                className="text-lg text-blue-600">Créer un compte
+        </Link>
+        </div>
+      </div>
+    </main>
+  );
+}
