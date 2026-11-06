@@ -1,4 +1,6 @@
 import Image from 'next/image';
+import type { AlimentType } from '@/app/lib/aliments';
+import { getAlimentBorderClass } from '@/app/ui/aliment-bordure';
 
 export interface AlimentAttribute {
   label: string;
@@ -6,20 +8,27 @@ export interface AlimentAttribute {
 }
 
 interface AlimentProps {
+  id: number;
   name: string;
+  type?: AlimentType;
   imageSrc?: string;
   imageAlt?: string;
   attributes: AlimentAttribute[];
 }
 
 export default function Aliment({
+  id,
   name,
+  type,
   imageSrc,
   imageAlt,
   attributes,
 }: AlimentProps) {
   return (
-    <article className="flex aspect-square w-full max-w-72 flex-col overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+    <article
+      id={`aliment-${id}`}
+      className={`flex aspect-square w-full max-w-72 flex-col overflow-hidden rounded-xl border-2 ${getAlimentBorderClass(type)} bg-white shadow-sm`}
+    >
       <div className="relative min-h-0 flex-1 bg-gray-100">
         {imageSrc ? (
           <Image
@@ -31,7 +40,7 @@ export default function Aliment({
           />
         ) : (
           <div className="flex h-full items-center justify-center px-4 text-center text-sm text-gray-500">
-            Image de l’aliment à ajouter
+            Photo non disponible
           </div>
         )}
       </div>
