@@ -1,18 +1,24 @@
 import Image from 'next/image';
+import type { AlimentType } from '@/app/lib/aliments';
+import { getAlimentBorderClass } from '@/app/ui/aliment-bordure';
 
 interface AlimentBandeauProps {
   name: string;
+  type?: AlimentType;
   imageSrc?: string;
   imageAlt?: string;
 }
 
 export default function AlimentBandeau({
   name,
+  type,
   imageSrc,
   imageAlt,
 }: AlimentBandeauProps) {
   return (
-    <article className="flex min-h-40 w-full max-w-4xl overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+    <article
+      className={`flex min-h-40 w-full max-w-4xl overflow-hidden rounded-xl border-2 ${getAlimentBorderClass(type)} bg-white shadow-sm`}
+    >
       <div className="relative min-h-40 w-1/3 min-w-32 shrink-0 bg-gray-100">
         {imageSrc ? (
           <Image
@@ -24,7 +30,7 @@ export default function AlimentBandeau({
           />
         ) : (
           <div className="flex h-full items-center justify-center px-4 text-center text-sm text-gray-500">
-            Photo à ajouter
+            Image non disponible
           </div>
         )}
       </div>

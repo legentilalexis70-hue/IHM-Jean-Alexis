@@ -1,0 +1,2 @@
+- Est-ce qu'il est intuitif que l'on peut ajouter plusieurs aliments en une seule fois sur la page vendeur.
+- Est-ce qu'il est intuitif que l'on peut cliquer sur les cartes aliments sur la page recherche aliments ou détail du produit (surtout sur cette dernière).
