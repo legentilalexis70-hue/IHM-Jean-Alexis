@@ -49,8 +49,7 @@ export default function Aliment({
         )}
       </div>
       <div className="shrink-0 p-4">
-        <h2 className="truncate text-lg font-semibold text-gray-900">{name}</h2>
-        <dl className="mt-2 space-y-1">
+        <dl className="space-y-1">
           {attributes.map(({ label, value }) => (
             <div key={label} className="flex justify-between gap-3 text-sm">
               

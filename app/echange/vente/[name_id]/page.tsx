@@ -1,6 +1,7 @@
 import Aliment from '@/app/ui/aliment';
 import aliments from '@/app/lib/aliments';
-import AlimentBandeau from '@/app/ui/aliment-bandeau';
+import { intelOneMono } from '@/app/ui/fonts';
+import { getAlimentTextClass } from '@/app/ui/aliment-bordure';
 
 export default async function Page({
   params,
@@ -18,21 +19,25 @@ export default async function Page({
 
   return (
     <main className="min-h-screen p-6">
-      <div className="flex flex-col items-start gap-6">
-        <AlimentBandeau name={nomAffiche} type={typeAliment} />
-        {alimentsCorrespondants.map((aliment) => (
-          <div
-            key={aliment.id}
-            className="flex w-full flex-col items-start gap-6"
-          >
-            <Aliment
-              id={aliment.id}
-              name={aliment.name}
-              type={aliment.type}
-              attributes={aliment.attributes}
-            />
-          </div>
-        ))}
+      <div className="flex flex-col items-start gap-10">
+        <h1 className={`${intelOneMono.className} text-4xl font-bold uppercase md:text-5xl ${getAlimentTextClass(typeAliment)}`}>
+          {nomAffiche}
+        </h1>
+        <div className="flex w-full flex-wrap items-start gap-6">
+          {alimentsCorrespondants.map((aliment) => (
+            <div
+              key={aliment.id}
+              className="flex w-full max-w-72 flex-col items-start"
+            >
+              <Aliment
+                id={aliment.id}
+                name={aliment.name}
+                type={aliment.type}
+                attributes={aliment.attributes}
+              />
+            </div>
+          ))}
+        </div>
       </div>
     </main>
   );

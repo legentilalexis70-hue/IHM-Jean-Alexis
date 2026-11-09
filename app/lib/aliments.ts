@@ -4,6 +4,8 @@ interface AlimentData {
   id: number;
   name: string;
   type?: AlimentType;
+  imageSrc?: string;
+  imageAlt?: string;
   attributes: { label: string; value: string }[];
 }
 
@@ -12,6 +14,8 @@ const aliments: AlimentData[] = [
     id: 1,
     name: 'Chou fleur',
     type: 'Fruit et Légume',
+    imageSrc: '/chou-fleur-mignon.png',
+    imageAlt: 'Chou-fleur',
     attributes: [
       { label: 'Location', value: 'CN224' },
       { label: 'Etat', value: '' },
@@ -34,6 +38,8 @@ const aliments: AlimentData[] = [
     id: 3,
     name: 'Chou fleur',
     type: 'Fruit et Légume',
+    imageSrc: '/chou-fleur-mignon.png',
+    imageAlt: 'Chou-fleur',
     attributes: [
       { label: 'Location', value: 'BS3' },
       { label: 'Etat', value: 'Quelques imperfections' },
@@ -86,19 +92,6 @@ const aliments: AlimentData[] = [
     ]
   }
 
-]
-
-let  pictogrammes = [
-  {
-    name: 'Chou fleur',
-    imageSrc: '/images/chou-fleur.jpg',
-    imageAlt: 'Image du chou fleur',
-  },
-  {
-    name: 'Aliment à définir',
-    imageSrc: '/images/aliment-a-definir.jpg',
-    imageAlt: 'Image de l’aliment à définir',
-  }
 ]
 
 export default aliments;
