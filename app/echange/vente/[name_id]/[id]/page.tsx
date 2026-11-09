@@ -1,20 +1,41 @@
 import Aliment from '@/app/ui/aliment';
-import AlimentBandeau from '@/app/ui/aliment-bandeau';
+import aliments from '@/app/lib/aliments';
+import AlimentBandeauPres from '@/app/ui/aliment-bandeau-pres';
+import { notFound } from 'next/navigation';
 
-export default function Page() {
+export default async function Page({
+  params,
+}: {
+  params: Promise<{ name_id: string; id: string }>;
+}) {
+  const { name_id, id } = await params;
+  const aliment = aliments.find(
+    (item) =>
+      item.id === Number(id) &&
+      item.name.toLowerCase().replace(/\s+/g, '-') === name_id.toLowerCase(),
+  );
+
+  if (!aliment) {
+    notFound();
+  }
+
+  const location = aliment.attributes.find(
+    (attribute) => attribute.label === 'Location',
+  )?.value;
+
   return (
     <main className="min-h-screen p-6">
       <div className="flex flex-col items-start gap-6">
-        <AlimentBandeau name="Chou fleur" type="Fruit et Légume" />
+        <AlimentBandeauPres
+          name={aliment.name}
+          type={aliment.type}
+          location={location ?? 'emplacement inconnu'}
+        />
         <Aliment
-          id={1}
-          name="Chou fleur"
-          type="Fruit et Légume"
-          attributes={[
-            { label: 'périmation', value: 'ouvert depuis 1 semaine' },
-            { label: 'Pr', value: 'égé' },
-            { label: 'Stock', value: 'À préciser' },
-          ]}
+          id={aliment.id}
+          name={aliment.name}
+          type={aliment.type}
+          attributes={aliment.attributes}
         />
       </div>
     </main>
