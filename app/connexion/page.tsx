@@ -1,7 +1,20 @@
 import Image from 'next/image';
 import Link from 'next/link';
 
-export default function Page() {
+type PageProps = {
+  searchParams: Promise<{ type?: string | string[] }>;
+};
+
+export default async function Page({ searchParams }: PageProps) {
+  const { type } = await searchParams;
+  const selectedType = Array.isArray(type) ? type[0] : type;
+  const destination =
+    selectedType === '1'
+      ? '/echange/ajout'
+      : selectedType === '2'
+        ? '/echange/vente'
+        : '/';
+
   return (
     <main className="flex min-h-screen">
       <div className="relative min-h-screen w-1/2">
@@ -15,7 +28,7 @@ export default function Page() {
         />
       </div>
       <div className="flex min-h-screen w-1/2 flex-col items-center justify-center gap-6 p-16 pb-28">
-        <section className="flex w-full max-w-md items-center justify-center rounded-2xl border-4 border-green-800 bg-transparent p-4">
+        <section className="flex w-fit max-w-full items-center justify-center rounded-2xl border-4 border-green-800 bg-transparent px-6 py-4">
           <h1 className="text-center text-2xl font-semibold text-green-800">
             Connectez vous
           </h1>
@@ -48,14 +61,14 @@ export default function Page() {
           </div>
         </form>
         <Link
-         href="/connexion/creation"
+         href={destination}
          className="rounded-full bg-green-800 px-6 py-3 font-bold text-white">
           Connexion
         </Link>
         <div className="flex flex-col items-center gap-2">
             <p className="text-sm text-black">Nouveau ici ?</p>
             <Link
-                href="/connexion/creation"
+                href={`/connexion/creation?type=${selectedType}`}
                 className="text-lg text-blue-600">Créer un compte
         </Link>
         </div>
