@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import type { AlimentType } from '@/app/lib/aliments';
 import { getAlimentBorderClass } from '@/app/ui/aliment-bordure';
 
@@ -24,10 +25,13 @@ export default function Aliment({
   imageAlt,
   attributes,
 }: AlimentProps) {
+  const nameId = name.trim().replace(/\s+/g, '-');
+
   return (
-    <article
+    <Link
+      href={`/echange/vente/${encodeURIComponent(nameId)}/${id}`}
       id={`aliment-${id}`}
-      className={`flex aspect-square w-full max-w-72 flex-col overflow-hidden rounded-xl border-2 ${getAlimentBorderClass(type)} bg-white shadow-sm`}
+      className={`flex aspect-square w-full max-w-72 flex-col overflow-hidden rounded-xl border-2 ${getAlimentBorderClass(type)} bg-white shadow-sm transition hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`}
     >
       <div className="relative min-h-0 flex-1 bg-gray-100">
         {imageSrc ? (
@@ -55,6 +59,6 @@ export default function Aliment({
           ))}
         </dl>
       </div>
-    </article>
+    </Link>
   );
 }
