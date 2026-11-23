@@ -1,21 +1,18 @@
 import Link from 'next/link';
-import aliments from '@/app/lib/aliments';
 import type { AlimentType } from '@/app/lib/aliments';
 import { getAlimentBorderClass } from '@/app/ui/aliment-bordure';
 
 interface AlimentDispoProps {
   name: string;
   type?: AlimentType;
+  nombreDisponible: number;
 }
 
-export default function AlimentDispo({ name, type }: AlimentDispoProps) {
-  let nombreDisponible = 0;
-  for (const aliment of aliments) {
-    if (aliment.name === name) {
-      nombreDisponible += 1;
-    }
-  }
-
+export default function AlimentDispo({
+  name,
+  type,
+  nombreDisponible,
+}: AlimentDispoProps) {
   const nameId = name.trim().replace(/\s+/g, '-');
 
   return (
