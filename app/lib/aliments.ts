@@ -111,22 +111,15 @@ const aliments: AlimentData[] = [
 ]
 export const aliments_déposés: AlimentData[] = [
   {
-    id: 10,
-    name: 'Pommes',
-    type: 'Fruit et Légume',
+    id: 5,
+    name: 'Patates',
+    type: 'Féculent',
     attributes: [
-      { label: 'Location', value: 'CN224' },
-      { label: 'Quantité', value: '4 pièces' },
-    ],
-  },
-  {
-    id: 11,
-    name: 'Carottes',
-    type: 'Fruit et Légume',
-    attributes: [
-      { label: 'Location', value: 'CS215' },
-      { label: 'Quantité', value: '500g' },
-    ],
+      { label: 'Location', value: 'AS2' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'acheté il y a 2 jours' },
+      { label: 'Quantité', value: '300g' },
+    ]
   },
 ];
 

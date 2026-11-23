@@ -16,6 +16,11 @@ export interface EtatAliments {
 
 const CLE_STOCKAGE = 'projet-ihm:aliments:v1';
 
+interface EtatPersisté {
+  état: EtatAliments;
+  graines: EtatAliments;
+}
+
 function copierAliments(aliments: AlimentData[]): AlimentData[] {
   return aliments.map((aliment) => ({
     ...aliment,
@@ -33,21 +38,25 @@ function etatInitial(): EtatAliments {
 
 function estAlimentData(value: unknown): value is AlimentData {
   if (typeof value !== 'object' || value === null) return false;
-  const aliment = value as Partial<AlimentData>;
+  const aliment = value as Record<string, unknown>;
   return (
+    typeof aliment.id === 'number' &&
     Number.isInteger(aliment.id) &&
     typeof aliment.name === 'string' &&
     Array.isArray(aliment.attributes) &&
     aliment.attributes.every(
-      (attribute) =>
-        typeof attribute.label === 'string' && typeof attribute.value === 'string',
+      (attribute: unknown) => {
+        if (typeof attribute !== 'object' || attribute === null) return false;
+        const values = attribute as Record<string, unknown>;
+        return typeof values.label === 'string' && typeof values.value === 'string';
+      },
     )
   );
 }
 
 function estEtatAliments(value: unknown): value is EtatAliments {
   if (typeof value !== 'object' || value === null) return false;
-  const etat = value as Partial<EtatAliments>;
+  const etat = value as Record<string, unknown>;
   return (
     Array.isArray(etat.disponibles) &&
     etat.disponibles.every(estAlimentData) &&
@@ -58,9 +67,78 @@ function estEtatAliments(value: unknown): value is EtatAliments {
   );
 }
 
+function estEtatPersisté(value: unknown): value is EtatPersisté {
+  if (typeof value !== 'object' || value === null) return false;
+  const état = value as Record<string, unknown>;
+  return estEtatAliments(état.état) && estEtatAliments(état.graines);
+}
+
+function étatVide(): EtatAliments {
+  return { disponibles: [], déposés: [], réservés: [] };
+}
+
+function contientId(état: EtatAliments, id: number): boolean {
+  return [...état.disponibles, ...état.déposés, ...état.réservés].some(
+    (aliment) => aliment.id === id,
+  );
+}
+
+function fusionnerGraines(
+  état: EtatAliments,
+  anciennesGraines: EtatAliments,
+  grainesActuelles: EtatAliments,
+): boolean {
+  let modifié = false;
+
+  for (const liste of ['disponibles', 'déposés', 'réservés'] as const) {
+    for (const aliment of grainesActuelles[liste]) {
+      const ancien = anciennesGraines[liste].find((item) => item.id === aliment.id);
+      if (!ancien) {
+        const existeDansCetteListe = état[liste].some(
+          (item) => item.id === aliment.id,
+        );
+        if (
+          !existeDansCetteListe &&
+          (liste === 'déposés' || !contientId(état, aliment.id))
+        ) {
+          état[liste].push({
+            ...aliment,
+            attributes: aliment.attributes.map((attribute) => ({ ...attribute })),
+          });
+          modifié = true;
+        }
+        continue;
+      }
+
+      if (JSON.stringify(ancien) !== JSON.stringify(aliment)) {
+        for (const alimentsDeLaListe of [
+          état.disponibles,
+          état.déposés,
+          état.réservés,
+        ]) {
+          const index = alimentsDeLaListe.findIndex((item) => item.id === aliment.id);
+          if (index !== -1) {
+            alimentsDeLaListe[index] = {
+              ...aliment,
+              attributes: aliment.attributes.map((attribute) => ({ ...attribute })),
+            };
+            modifié = true;
+          }
+        }
+      }
+    }
+  }
+
+  return modifié;
+}
+
 export function lireEtatAliments(): EtatAliments {
   const données = window.localStorage.getItem(CLE_STOCKAGE);
-  if (données === null) return etatInitial();
+  const grainesActuelles = etatInitial();
+  if (données === null) {
+    sauvegarderEtatAliments(grainesActuelles, grainesActuelles);
+    return grainesActuelles;
+  }
 
   let étatInconnu: unknown;
   try {
@@ -69,15 +147,36 @@ export function lireEtatAliments(): EtatAliments {
     throw new Error('Les données des aliments enregistrées dans ce navigateur sont illisibles.');
   }
 
-  if (!estEtatAliments(étatInconnu)) {
+  let état: EtatAliments;
+  let anciennesGraines: EtatAliments;
+  let ancienFormat: boolean;
+  if (estEtatAliments(étatInconnu)) {
+    état = étatInconnu;
+    anciennesGraines = étatVide();
+    ancienFormat = true;
+  } else if (estEtatPersisté(étatInconnu)) {
+    état = étatInconnu.état;
+    anciennesGraines = étatInconnu.graines;
+    ancienFormat = false;
+  } else {
     throw new Error('Les données des aliments enregistrées dans ce navigateur sont invalides.');
   }
 
-  return étatInconnu;
+  const grainesModifiées = fusionnerGraines(
+    état,
+    anciennesGraines,
+    grainesActuelles,
+  );
+
+  if (ancienFormat || grainesModifiées) {
+    sauvegarderEtatAliments(état, grainesActuelles);
+  }
+
+  return état;
 }
 
-function sauvegarderEtatAliments(état: EtatAliments) {
-  window.localStorage.setItem(CLE_STOCKAGE, JSON.stringify(état));
+function sauvegarderEtatAliments(état: EtatAliments, graines = etatInitial()) {
+  window.localStorage.setItem(CLE_STOCKAGE, JSON.stringify({ état, graines }));
 }
 
 export function réserverAliment(id: number): EtatAliments | null {
