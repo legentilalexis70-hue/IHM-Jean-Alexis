@@ -9,6 +9,13 @@ export interface AlimentData {
   attributes: { label: string; value: string }[];
 }
 
+export type ListeAlimentHistorique = 'déposés' | 'réservés';
+
+export interface ModificationAlimentHistorique {
+  id: number;
+  liste: ListeAlimentHistorique;
+}
+
 const aliments: AlimentData[] = [
   {
     id: 1,
@@ -147,38 +154,5 @@ export const aliments_réservés: AlimentData[] = [
     ]
   }
 ];
-
-export function reserverAliment(id: number): boolean {
-  const index = aliments.findIndex((aliment) => aliment.id === id);
-  if (index === -1) return false;
-
-  const [aliment] = aliments.splice(index, 1);
-  aliments_réservés.push(aliment);
-  return true;
-}
-
-export function traiterAlimentHistorique(
-  id: number,
-  liste: 'déposés' | 'réservés',
-): boolean {
-  const alimentsHistorique =
-    liste === 'réservés' ? aliments_réservés : aliments_déposés;
-  const index = alimentsHistorique.findIndex((aliment) => aliment.id === id);
-  if (index === -1) return false;
-
-  const [aliment] = alimentsHistorique.splice(index, 1);
-  if (liste === 'réservés') {
-    if (!aliments.some((item) => item.id === id)) {
-      aliments.push(aliment);
-    }
-  } else {
-    const indexDisponible = aliments.findIndex((item) => item.id === id);
-    if (indexDisponible !== -1) {
-      aliments.splice(indexDisponible, 1);
-    }
-  }
-
-  return true;
-}
 
 export default aliments;

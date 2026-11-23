@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { AlimentType } from '@/app/lib/aliments';
-import { reserverAliment } from '@/app/lib/actions';
+import { réserverAliment } from '@/app/lib/aliments-store';
 import { getAlimentBorderClass } from '@/app/ui/aliment-bordure';
 
 interface ProduitAssocie {
@@ -18,17 +18,27 @@ interface ReservationProps {
   produits: ProduitAssocie[];
 }
 
-export default function Reservation({ alimentId, location, produits }: ReservationProps) {
+export default function Reservation({
+  alimentId,
+  location,
+  produits,
+}: ReservationProps) {
   const [estOuverte, setEstOuverte] = useState(false);
   const [estEnCours, setEstEnCours] = useState(false);
   const [erreur, setErreur] = useState('');
+
+  function retournerAuxAliments() {
+    window.location.assign('/echange/vente');
+  }
 
   async function ouvrirReservation() {
     setEstEnCours(true);
     setErreur('');
 
     try {
-      await reserverAliment(alimentId);
+      if (!réserverAliment(alimentId)) {
+        throw new Error('Cet aliment n’est plus disponible.');
+      }
       setEstOuverte(true);
     } catch (error) {
       setErreur(error instanceof Error ? error.message : 'La réservation a échoué.');
@@ -42,7 +52,7 @@ export default function Reservation({ alimentId, location, produits }: Reservati
 
     function fermerAvecEchap(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        setEstOuverte(false);
+        retournerAuxAliments();
       }
     }
 
@@ -71,7 +81,7 @@ export default function Reservation({ alimentId, location, produits }: Reservati
           <button
             type="button"
             aria-label="Fermer la fenêtre"
-            onClick={() => setEstOuverte(false)}
+            onClick={retournerAuxAliments}
             className="absolute inset-0 bg-black/50"
           />
           <section
@@ -82,8 +92,8 @@ export default function Reservation({ alimentId, location, produits }: Reservati
           >
             <button
               type="button"
-              onClick={() => setEstOuverte(false)}
-              aria-label="Fermer"
+              onClick={retournerAuxAliments}
+              aria-label="Retourner aux aliments disponibles"
               className="absolute right-4 top-4 rounded-md px-2 py-1 text-xl text-gray-600 hover:bg-gray-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-600"
             >
               ×
@@ -115,12 +125,12 @@ export default function Reservation({ alimentId, location, produits }: Reservati
                 </p>
               )}
             </div>
-            <Link
-              href="/"
+            <a
+              href="/echange/vente"
               className="mt-6 inline-flex rounded-xl bg-green-700 px-5 py-3 font-semibold text-white transition hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
             >
-              Retour à l&apos;accueil
-            </Link>
+              Retour aux aliments disponibles
+            </a>
           </section>
         </div>
       )}
