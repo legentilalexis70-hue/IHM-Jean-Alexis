@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import type { AlimentType } from '@/app/lib/aliments';
+import { reserverAliment } from '@/app/lib/actions';
 import { getAlimentBorderClass } from '@/app/ui/aliment-bordure';
 
 interface ProduitAssocie {
@@ -12,12 +13,29 @@ interface ProduitAssocie {
 }
 
 interface ReservationProps {
+  alimentId: number;
   location: string;
   produits: ProduitAssocie[];
 }
 
-export default function Reservation({ location, produits }: ReservationProps) {
+export default function Reservation({ alimentId, location, produits }: ReservationProps) {
   const [estOuverte, setEstOuverte] = useState(false);
+  const [estEnCours, setEstEnCours] = useState(false);
+  const [erreur, setErreur] = useState('');
+
+  async function ouvrirReservation() {
+    setEstEnCours(true);
+    setErreur('');
+
+    try {
+      await reserverAliment(alimentId);
+      setEstOuverte(true);
+    } catch (error) {
+      setErreur(error instanceof Error ? error.message : 'La réservation a échoué.');
+    } finally {
+      setEstEnCours(false);
+    }
+  }
 
   useEffect(() => {
     if (!estOuverte) return;
@@ -36,11 +54,17 @@ export default function Reservation({ location, produits }: ReservationProps) {
     <>
       <button
         type="button"
-        onClick={() => setEstOuverte(true)}
+        onClick={ouvrirReservation}
+        disabled={estEnCours}
         className="rounded-xl bg-green-600 px-6 py-3 text-lg font-semibold text-white shadow-sm transition hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"
       >
         Réserver
       </button>
+      {erreur && (
+        <p role="alert" className="mt-2 text-red-700">
+          {erreur}
+        </p>
+      )}
 
       {estOuverte && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4">

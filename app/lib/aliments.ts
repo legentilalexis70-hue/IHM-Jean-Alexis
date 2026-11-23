@@ -1,6 +1,6 @@
 export type AlimentType = 'Fruit et Légume' | 'Féculent' | 'Viande' | 'Autre';
 
-interface AlimentData {
+export interface AlimentData {
   id: number;
   name: string;
   type?: AlimentType;
@@ -90,8 +90,95 @@ const aliments: AlimentData[] = [
       { label: 'Peremption', value: '10/12/2026' },
       { label: 'Quantité', value: '100g' },
     ]
-  }
+  },
+  {
+    id: 10,
+    name: 'Pommes',
+    type: 'Fruit et Légume',
+    attributes: [
+      { label: 'Location', value: 'CN224' },
+      { label: 'Quantité', value: '4 pièces' },
+    ],
+  },
 
 ]
+export const aliments_déposés: AlimentData[] = [
+  {
+    id: 10,
+    name: 'Pommes',
+    type: 'Fruit et Légume',
+    attributes: [
+      { label: 'Location', value: 'CN224' },
+      { label: 'Quantité', value: '4 pièces' },
+    ],
+  },
+  {
+    id: 11,
+    name: 'Carottes',
+    type: 'Fruit et Légume',
+    attributes: [
+      { label: 'Location', value: 'CS215' },
+      { label: 'Quantité', value: '500g' },
+    ],
+  },
+];
+
+export const aliments_réservés: AlimentData[] = [
+  {
+    id: 8,
+    name: 'Boeuf',
+    type: 'Viande',
+    attributes: [
+      { label: 'Location', value: 'AS2' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'acheté il y a 2 jours' },
+      { label: 'Quantité', value: '300g' },
+    ]
+  },
+  {
+    id: 9,
+    name: 'Riz',
+    type: 'Féculent',
+    attributes: [
+      { label: 'Location', value: 'AS2' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'acheté il y a 2 jours' },
+      { label: 'Quantité', value: '300g' },
+    ]
+  }
+];
+
+export function reserverAliment(id: number): boolean {
+  const index = aliments.findIndex((aliment) => aliment.id === id);
+  if (index === -1) return false;
+
+  const [aliment] = aliments.splice(index, 1);
+  aliments_réservés.push(aliment);
+  return true;
+}
+
+export function traiterAlimentHistorique(
+  id: number,
+  liste: 'déposés' | 'réservés',
+): boolean {
+  const alimentsHistorique =
+    liste === 'réservés' ? aliments_réservés : aliments_déposés;
+  const index = alimentsHistorique.findIndex((aliment) => aliment.id === id);
+  if (index === -1) return false;
+
+  const [aliment] = alimentsHistorique.splice(index, 1);
+  if (liste === 'réservés') {
+    if (!aliments.some((item) => item.id === id)) {
+      aliments.push(aliment);
+    }
+  } else {
+    const indexDisponible = aliments.findIndex((item) => item.id === id);
+    if (indexDisponible !== -1) {
+      aliments.splice(indexDisponible, 1);
+    }
+  }
+
+  return true;
+}
 
 export default aliments;

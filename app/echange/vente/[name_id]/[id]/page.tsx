@@ -65,6 +65,7 @@ export default async function Page({
               ))}
             </dl>
             <Reservation
+              alimentId={aliment.id}
               location={location ?? 'emplacement inconnu'}
               produits={produitsAssocies}
             />
