@@ -1,43 +1,122 @@
-export default function Page() {
-  const cauliflowerImages = Array.from({ length: 32 }, (_, index) => index);
+import Image from 'next/image';
+import Link from 'next/link';
+
+type PageProps = {
+  searchParams: Promise<{ type?: string | string[] }>;
+};
+
+export default async function Page({ searchParams }: PageProps) {
+  const { type } = await searchParams;
+  const selectedType = Array.isArray(type) ? type[0] : type;
+  const destination =
+    selectedType === '1'
+      ? '/echange/ajout'
+      : selectedType === '2'
+        ? '/echange/vente'
+        : '/';
 
   return (
-    <main className="relative flex min-h-screen flex-col items-center justify-center gap-16 px-6 py-24">
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 flex h-20 items-center gap-8 overflow-hidden">
-        {cauliflowerImages.map((index) => (
-          <img
-            key={index}
-            src="/chou-fleur-mignon.png"
-            alt=""
-            className="h-[60px] w-[60px] shrink-0 object-contain"
-          />
-        ))}
+    <main className="flex min-h-screen">
+      <div className="flex min-h-screen w-1/2 flex-col items-center justify-center gap-6 p-16 pb-28">
+        <section className="flex w-fit max-w-full items-center justify-center rounded-2xl border-4 border-green-800 bg-transparent px-6 py-4">
+          <h1 className="text-center text-2xl font-semibold text-green-800">
+            Créez un compte
+          </h1>
+        </section>
+        <form className="flex w-full max-w-md flex-col gap-4">
+          <div className="flex flex-col gap-1">
+            <label htmlFor="username" className="text-sm text-green-800">
+              Prénom
+            </label>
+            <input
+              id="username"
+              type="text"
+              name="username"
+              className="w-full border border-green-800 bg-white px-4 py-2 text-green-900"
+            />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="username" className="text-sm text-green-800">
+              Nom
+            </label>
+            <input
+              id="username"
+              type="text"
+              name="username"
+              className="w-full border border-green-800 bg-white px-4 py-2 text-green-900"
+            />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="username" className="text-sm text-green-800">
+              Email
+            </label>
+            <input
+              id="username"
+              type="text"
+              name="username"
+              className="w-full border border-green-800 bg-white px-4 py-2 text-green-900"
+            />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="username" className="text-sm text-green-800">
+              Nom d'utilisateur
+            </label>
+            <input
+              id="username"
+              type="text"
+              name="username"
+              className="w-full border border-green-800 bg-white px-4 py-2 text-green-900"
+            />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="password" className="text-sm text-green-800">
+              Mot de passe
+            </label>
+            <input
+              id="password"
+              type="password"
+              name="password"
+              className="w-full border border-green-800 bg-white px-4 py-2 text-green-900"
+            />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="username" className="text-sm text-green-800">
+              Confirmation mot de passe
+            </label>
+            <input
+              id="username"
+              type="text"
+              name="username"
+              className="w-full border border-green-800 bg-white px-4 py-2 text-green-900"
+            />
+          </div>
+          <div className="flex flex-col gap-1">
+            <label htmlFor="username" className="text-sm text-green-800">
+              Localisation
+            </label>
+            <input
+              id="username"
+              type="text"
+              name="username"
+              className="w-full border border-green-800 bg-white px-4 py-2 text-green-900"
+            />
+          </div>
+        </form>
+        <Link
+         href={destination}
+         className="rounded-full bg-green-800 px-6 py-3 font-bold text-white">
+          Enregistrer
+        </Link>
       </div>
-      <section className="flex h-50 w-full max-w-2xl items-center justify-center rounded-2xl border-4 border-green-800 bg-transparent p-12">
-        <h1 className="text-center text-2xl font-semibold text-green-800">
-          Réduisons le gaspillage
-          <br />
-          <br />
-          Donnez les aliments que vous n'allez pas manger ou récupérez de la nourriture gratuite
-        </h1>
-      </section>
-      <div className="flex flex-row gap-28">
-        <button className="rounded-lg bg-green-800 px-6 py-3 font-medium text-white">
-          Déposer des aliments
-        </button>
-        <button className="rounded-lg bg-green-800 px-6 py-3 font-medium text-white">
-          Récupérer des aliments
-        </button>
-      </div>
-      <div aria-hidden="true" className="absolute inset-x-0 bottom-0 flex h-20 items-center gap-8 overflow-hidden">
-        {cauliflowerImages.map((index) => (
-          <img
-            key={index}
-            src="/chou-fleur-mignon.png"
-            alt=""
-            className="h-[60px] w-[60px] shrink-0 object-contain"
-          />
-        ))}
+      <div className="relative min-h-screen w-1/2">
+        <Image
+          src="/fond_connexion.png"
+          alt=""
+          fill
+          priority
+          sizes="50vw"
+          className="object-cover"
+        />
       </div>
     </main>
   );
