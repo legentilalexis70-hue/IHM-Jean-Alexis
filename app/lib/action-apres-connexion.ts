@@ -9,13 +9,22 @@ export type ActionApresConnexion =
 const CLE_SESSION_CONNECTEE = 'projet-ihm:session-connectee:v1';
 const CLE_ACTION_EN_ATTENTE = 'projet-ihm:action-apres-connexion:v1';
 
+export function estSessionConnectée(): boolean {
+  return window.sessionStorage.getItem(CLE_SESSION_CONNECTEE) !== null;
+}
+
+export function redirigerVersConnexionSiNécessaire(): boolean {
+  if (estSessionConnectée()) return false;
+
+  window.location.assign('/connexion');
+  return true;
+}
+
 export function redirigerPourPremiereAction(
   action: ActionApresConnexion,
   typeCompte: '1' | '2',
 ): boolean {
-  if (window.sessionStorage.getItem(CLE_SESSION_CONNECTEE) !== null) {
-    return false;
-  }
+  if (estSessionConnectée()) return false;
 
   window.sessionStorage.setItem(CLE_ACTION_EN_ATTENTE, JSON.stringify(action));
   window.location.assign(`/connexion?type=${typeCompte}`);

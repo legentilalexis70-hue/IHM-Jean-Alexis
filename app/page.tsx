@@ -13,23 +13,8 @@ const inter = Inter({
 });
 
 export default function Page() {
-  const cauliflowerImages = Array.from({ length: 32 }, (_, index) => index);
-
   return (
-    <main className="relative flex min-h-screen flex-col justify-center gap-10 overflow-hidden px-6 py-36 md:px-12 lg:px-20">
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 flex h-28 items-center gap-14 overflow-hidden"
-      >
-        {cauliflowerImages.map((index) => (
-          <img
-            key={`top-${index}`}
-            src="/chou-fleur-mignon.png"
-            alt=""
-            className="h-[80px] w-[80px] shrink-0 object-contain"
-          />
-        ))}
-      </div>
+    <main className="relative flex min-h-screen flex-col justify-center gap-10 overflow-hidden px-6 pt-8 pb-36 md:px-12 lg:px-20">
       <h1
         className={`${intelOneMono.className} text-left text-[clamp(2.5rem,5vw,65px)] font-bold leading-tight text-green-800`}
       >
@@ -72,19 +57,6 @@ export default function Page() {
         >
           Récupérer des aliments
         </Link>
-      </div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 bottom-0 flex h-20 items-center gap-14 overflow-hidden"
-      >
-        {cauliflowerImages.map((index) => (
-          <img
-            key={`bottom-${index}`}
-            src="/chou-fleur-mignon.png"
-            alt=""
-            className="h-[80px] w-[80px] shrink-0 object-contain"
-          />
-        ))}
       </div>
     </main>
   );
