@@ -60,7 +60,7 @@ export default function ReservationPage({ id, nameId }: ReservationPageProps) {
   return (
     <main className="min-h-screen p-6">
       <div className="flex flex-col items-start gap-10">
-        <h1 className={`text-4xl font-bold uppercase md:text-5xl ${getAlimentTextClass(aliment.type)}`}>
+        <h1 className={`text-4xl text-green-800 font-bold uppercase md:text-5xl ${getAlimentTextClass(aliment.type)}`}>
           Réservez {aliment.name} de {location ?? 'emplacement inconnu'}
         </h1>
         <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-2">

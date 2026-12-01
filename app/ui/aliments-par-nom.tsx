@@ -28,7 +28,7 @@ export default function AlimentsParNom({ nameId }: AlimentsParNomProps) {
   return (
     <main className="min-h-screen p-6">
       <div className="flex flex-col items-start gap-10">
-        <h1 className={`text-4xl font-bold uppercase md:text-5xl ${getAlimentTextClass(typeAliment)}`}>
+        <h1 className={`text-4xl text-green-800 font-bold uppercase md:text-5xl ${getAlimentTextClass(typeAliment)}`}>
           {nomAffiche}
         </h1>
         <div className="flex w-full flex-wrap items-start gap-6">
@@ -41,6 +41,8 @@ export default function AlimentsParNom({ nameId }: AlimentsParNomProps) {
                 id={aliment.id}
                 name={aliment.name}
                 type={aliment.type}
+                imageSrc={aliment.imageSrc}
+                imageAlt={aliment.imageAlt}
                 attributes={aliment.attributes}
               />
             </div>
