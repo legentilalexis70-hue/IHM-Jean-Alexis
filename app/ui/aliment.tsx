@@ -31,9 +31,9 @@ export default function Aliment({
     <Link
       href={`/echange/vente/${encodeURIComponent(nameId)}/${id}`}
       id={`aliment-${id}`}
-      className={`flex aspect-square w-full max-w-72 flex-col overflow-hidden rounded-xl border-2 ${getAlimentBorderClass(type)} bg-white shadow-sm transition hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`}
+      className={`flex h-auto w-full max-w-72 flex-col overflow-hidden rounded-xl border-2 ${getAlimentBorderClass(type)} bg-white shadow-sm transition hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`}
     >
-      <div className="relative min-h-0 flex-1 bg-gray-100">
+      <div className="relative aspect-square w-full shrink-0 bg-gray-100">
         {imageSrc ? (
           <Image
             src={imageSrc}
@@ -49,9 +49,9 @@ export default function Aliment({
         )}
       </div>
       <div className="shrink-0 p-4">
-        <dl className="space-y-1">
+        <dl className="space-y-2">
           {attributes.map(({ label, value }) => (
-            <div key={label} className="flex justify-between gap-3 text-sm">
+            <div key={label} className="flex justify-between gap-3 text-lg">
               
               <dd className="text-right font-medium text-gray-800">{value}</dd>
             </div>

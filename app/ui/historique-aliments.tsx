@@ -94,7 +94,7 @@ export default function HistoriqueAliments() {
 
   return (
     <main className="min-h-screen p-6">
-      <h1 className="mb-8 text-3xl font-bold text-gray-900">Historique</h1>
+      <h1 className="mb-8 text-4xl font-bold text-green-800">Historique</h1>
       {erreur && (
         <p role="alert" className="mb-6 text-red-700">
           {erreur}
