@@ -80,13 +80,13 @@ export default async function Page({ searchParams }: PageProps) {
             />
           </div>
           <div className="flex flex-col gap-1">
-            <label htmlFor="username" className="text-sm text-green-800">
-              Confirmation mot de passe
+            <label htmlFor="password" className="text-sm text-green-800">
+              Confirmation du mot de passe
             </label>
             <input
-              id="username"
-              type="text"
-              name="username"
+              id="password"
+              type="password"
+              name="password"
               className="w-full border border-green-800 bg-white px-4 py-2 text-green-900"
             />
           </div>

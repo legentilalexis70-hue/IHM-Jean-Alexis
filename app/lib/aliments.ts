@@ -4,6 +4,7 @@ export interface AlimentData {
   id: number;
   name: string;
   type?: AlimentType;
+  publié?: boolean;
   imageSrc?: string;
   imageAlt?: string;
   attributes: { label: string; value: string }[];

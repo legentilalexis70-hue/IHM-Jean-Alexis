@@ -4,6 +4,7 @@ import alimentsInitiaux, {
   aliments_déposés,
   aliments_réservés,
   type AlimentData,
+  type AlimentType,
   type ListeAlimentHistorique,
   type ModificationAlimentHistorique,
 } from '@/app/lib/aliments';
@@ -43,6 +44,7 @@ function estAlimentData(value: unknown): value is AlimentData {
     typeof aliment.id === 'number' &&
     Number.isInteger(aliment.id) &&
     typeof aliment.name === 'string' &&
+    (aliment.publié === undefined || typeof aliment.publié === 'boolean') &&
     Array.isArray(aliment.attributes) &&
     aliment.attributes.every(
       (attribute: unknown) => {
@@ -188,6 +190,80 @@ export function réserverAliment(id: number): EtatAliments | null {
   état.réservés.push(aliment);
   sauvegarderEtatAliments(état);
   return état;
+}
+
+export function ajouterAlimentDéposé({
+  name,
+  type,
+  peremption,
+  quantite,
+  etat,
+}: {
+  name: string;
+  type: AlimentType;
+  peremption: string;
+  quantite: string;
+  etat: string;
+}): EtatAliments {
+  const nom = name.trim();
+  if (!nom) {
+    throw new Error('Le nom de l’aliment est obligatoire.');
+  }
+
+  const état = lireEtatAliments();
+  const alimentsExistants = [
+    ...état.disponibles,
+    ...état.déposés,
+    ...état.réservés,
+  ];
+  const id =
+    alimentsExistants.reduce(
+      (idMax, aliment) => Math.max(idMax, aliment.id),
+      0,
+    ) + 1;
+
+  état.déposés.push({
+    id,
+    name: nom,
+    type,
+    attributes: [
+      { label: 'Location', value: 'CN008' },
+      { label: 'Peremption', value: peremption.trim() },
+      { label: 'Quantité', value: quantite.trim() },
+      { label: 'Etat', value: etat.trim() },
+    ],
+  });
+
+  sauvegarderEtatAliments(état);
+  return état;
+}
+
+export function publierAlimentsDéposés(): EtatAliments {
+  const état = lireEtatAliments();
+
+  for (const aliment of état.déposés) {
+    if (estAlimentPublié(état, aliment)) {
+      aliment.publié = true;
+      continue;
+    }
+
+    état.disponibles.push({
+      ...aliment,
+      attributes: aliment.attributes.map((attribute) => ({ ...attribute })),
+    });
+    aliment.publié = true;
+  }
+
+  sauvegarderEtatAliments(état);
+  return état;
+}
+
+export function estAlimentPublié(état: EtatAliments, aliment: AlimentData): boolean {
+  return (
+    aliment.publié === true ||
+    état.disponibles.some((disponible) => disponible.id === aliment.id) ||
+    état.réservés.some((réservé) => réservé.id === aliment.id)
+  );
 }
 
 export function enregistrerModificationsHistorique(

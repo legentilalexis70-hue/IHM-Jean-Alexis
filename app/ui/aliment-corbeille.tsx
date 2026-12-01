@@ -9,7 +9,7 @@ interface AlimentCorbeilleProps {
   aliment: AlimentData;
   liste: ListeAlimentHistorique;
   enAttente: boolean;
-  onToggle: (id: number, liste: ListeAlimentHistorique) => void;
+  onToggle?: (id: number, liste: ListeAlimentHistorique) => void;
 }
 
 export default function AlimentCorbeille({
@@ -35,25 +35,33 @@ export default function AlimentCorbeille({
             ))}
           </dl>
         </div>
-        <button
-          type="button"
-          onClick={() => onToggle(aliment.id, liste)}
-          aria-label={
-            enAttente
-              ? `Annuler la modification en attente pour ${aliment.name}`
-              : liste === 'réservés'
-              ? `Restaurer ${aliment.name} dans les aliments disponibles`
-              : `Supprimer ${aliment.name}`
-          }
-          title={enAttente ? 'Annuler la modification en attente' : liste === 'réservés' ? 'Restaurer dans les aliments disponibles' : 'Supprimer'}
-          className="shrink-0 rounded-lg p-2 text-gray-500 transition hover:bg-red-50 hover:text-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
-        >
-          {enAttente ? (
-            <ArrowUturnLeftIcon aria-hidden="true" className="h-5 w-5" />
-          ) : (
-            <TrashIcon aria-hidden="true" className="h-5 w-5" />
-          )}
-        </button>
+        {onToggle && (
+          <button
+            type="button"
+            onClick={() => onToggle(aliment.id, liste)}
+            aria-label={
+              enAttente
+                ? `Annuler la modification en attente pour ${aliment.name}`
+                : liste === 'réservés'
+                  ? `Restaurer ${aliment.name} dans les aliments disponibles`
+                  : `Supprimer ${aliment.name}`
+            }
+            title={
+              enAttente
+                ? 'Annuler la modification en attente'
+                : liste === 'réservés'
+                  ? 'Restaurer dans les aliments disponibles'
+                  : 'Supprimer'
+            }
+            className="shrink-0 rounded-lg p-2 text-gray-500 transition hover:bg-red-50 hover:text-red-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-700"
+          >
+            {enAttente ? (
+              <ArrowUturnLeftIcon aria-hidden="true" className="h-5 w-5" />
+            ) : (
+              <TrashIcon aria-hidden="true" className="h-5 w-5" />
+            )}
+          </button>
+        )}
       </div>
       {enAttente && (
         <p className="mt-3 text-sm font-medium text-green-700">
