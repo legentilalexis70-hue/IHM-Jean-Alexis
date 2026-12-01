@@ -101,33 +101,32 @@ export default function Reservation({
             <h2 id="reservation-titre" className="pr-8 text-xl font-semibold text-gray-900">
               Bravo pour votre réservation
             </h2>
-            <p className="mt-2 text-gray-700">
-              Autres produits proposées par {location}
-            </p>
+            {produits.length > 0 && (
+              <p className="mt-2 text-gray-700">
+                Autres produits proposées par {location}
+              </p>
+            )}
 
-            <div className="mt-5 flex flex-col gap-3">
-              {produits.map((produit) => {
-                const nameId = produit.name.trim().replace(/\s+/g, '-');
+            {produits.length > 0 && (
+              <div className="mt-5 flex flex-col gap-3">
+                {produits.map((produit) => {
+                  const nameId = produit.name.trim().replace(/\s+/g, '-');
 
-                return (
-                  <Link
-                    key={produit.id}
-                    href={`/echange/vente/${encodeURIComponent(nameId)}/${produit.id}`}
-                    className={`flex w-full items-center rounded-xl border-2 ${getAlimentBorderClass(produit.type)} bg-white p-4 text-lg font-semibold text-gray-900 shadow-sm transition hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`}
-                  >
-                    {produit.name}
-                  </Link>
-                );
-              })}
-              {produits.length === 0 && (
-                <p className="rounded-xl bg-gray-50 p-4 text-gray-600">
-                  Aucun autre aliment n’est proposé à cette localisation.
-                </p>
-              )}
-            </div>
+                  return (
+                    <Link
+                      key={produit.id}
+                      href={`/echange/vente/${encodeURIComponent(nameId)}/${produit.id}`}
+                      className={`flex w-full items-center rounded-xl border-2 ${getAlimentBorderClass(produit.type)} bg-white p-4 text-lg font-semibold text-gray-900 shadow-sm transition hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`}
+                    >
+                      {produit.name}
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
             <a
               href="/echange/vente"
-              className="mt-6 inline-flex rounded-xl bg-green-700 px-5 py-3 font-semibold text-white transition hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800"
+              className={`${produits.length === 0 ? 'mx-auto mt-3 flex w-fit' : 'mt-6 inline-flex'} rounded-xl bg-green-700 px-5 py-3 font-semibold text-white transition hover:bg-green-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-800`}
             >
               Retour aux aliments disponibles
             </a>
