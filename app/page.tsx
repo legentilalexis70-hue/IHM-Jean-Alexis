@@ -61,13 +61,13 @@ export default function Page() {
       </section>
       <div className="mt-12 flex flex-col justify-center gap-4 sm:flex-row sm:gap-40 lg:gap-52">
         <Link
-          href="/connexion?type=1"
+          href="/echange/ajout"
           className="rounded-lg bg-green-800 px-10 py-5 text-center text-xl font-semibold text-white"
         >
           Déposer des aliments
         </Link>
         <Link
-          href="/connexion?type=2"
+          href="/echange/vente"
           className="rounded-lg bg-green-800 px-10 py-5 text-center text-xl font-semibold text-white"
         >
           Récupérer des aliments

@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import FinConnexion from '@/app/ui/fin-connexion';
 
 type PageProps = {
   searchParams: Promise<{ type?: string | string[] }>;
@@ -60,11 +61,11 @@ export default async function Page({ searchParams }: PageProps) {
             </p>
           </div>
         </form>
-        <Link
-         href={destination}
-         className="rounded-full bg-green-800 px-6 py-3 font-bold text-white">
-          Connexion
-        </Link>
+        <FinConnexion
+          destination={destination}
+          label="Connexion"
+          className="rounded-full bg-green-800 px-6 py-3 font-bold text-white"
+        />
         <div className="flex flex-col items-center gap-2">
             <p className="text-sm text-black">Nouveau ici ?</p>
             <Link

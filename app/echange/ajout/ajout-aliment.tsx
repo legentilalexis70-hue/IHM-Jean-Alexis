@@ -12,6 +12,7 @@ import {
   enregistrerModificationsHistorique,
   publierAlimentsDéposés,
 } from '@/app/lib/aliments-store';
+import { redirigerPourPremiereAction } from '@/app/lib/action-apres-connexion';
 import AlimentCorbeille from '@/app/ui/aliment-corbeille';
 import useAlimentsState from '@/app/ui/use-aliments-state';
 import AlimentInput from '@/app/echange/ajout/aliment-input';
@@ -68,6 +69,7 @@ export default function AjoutAliment({
   function posterAliments() {
     setErreurPublication('');
     try {
+      if (redirigerPourPremiereAction({ type: 'poster' }, '1')) return;
       publierAlimentsDéposés();
       actualiser();
     } catch (error) {
