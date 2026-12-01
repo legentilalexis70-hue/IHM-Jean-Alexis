@@ -1,5 +1,5 @@
 import type { AlimentType } from '@/app/lib/aliments';
-import { getAlimentBackgroundClass } from '@/app/ui/aliment-bordure';
+import { getAlimentTextClass } from '@/app/ui/aliment-bordure';
 
 interface TypeAlimentProps {
   type?: AlimentType;
@@ -8,7 +8,7 @@ interface TypeAlimentProps {
 export default function TypeAliment({ type }: TypeAlimentProps) {
   return (
     <h2
-      className={`w-half max-w-4xl rounded-xl p-4 text-xl font-semibold ${getAlimentBackgroundClass(type)}`}
+      className={`text-xl font-semibold ${getAlimentTextClass(type)}`}
     >
       {type ?? 'Type non défini'}
     </h2>

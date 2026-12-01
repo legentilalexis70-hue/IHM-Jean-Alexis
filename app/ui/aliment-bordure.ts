@@ -33,7 +33,7 @@ export function getAlimentTextClass(type?: AlimentType): string {
     case 'Fruit et Légume':
       return 'text-green-500';
     case 'Féculent':
-      return 'text-yellow-500';
+      return 'text-yellow-600';
     case 'Viande':
       return 'text-red-500';
     case 'Autre':

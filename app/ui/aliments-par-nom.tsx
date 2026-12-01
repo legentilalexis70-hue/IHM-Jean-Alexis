@@ -41,6 +41,8 @@ export default function AlimentsParNom({ nameId }: AlimentsParNomProps) {
                 id={aliment.id}
                 name={aliment.name}
                 type={aliment.type}
+                imageSrc={aliment.imageSrc}
+                imageAlt={aliment.imageAlt}
                 attributes={aliment.attributes}
               />
             </div>
