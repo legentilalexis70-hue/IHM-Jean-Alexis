@@ -13,6 +13,7 @@ import {
   publierAlimentsDéposés,
 } from '@/app/lib/aliments-store';
 import AlimentCorbeille from '@/app/ui/aliment-corbeille';
+import ActionAvecConfirmationConnexion from '@/app/ui/action-avec-confirmation-connexion';
 import useAlimentsState from '@/app/ui/use-aliments-state';
 import AlimentInput from '@/app/echange/ajout/aliment-input';
 
@@ -258,14 +259,16 @@ export default function AjoutAliment({
             </p>
           )}
           <div className="mt-6 flex justify-center">
-            <button
-              type="button"
-              onClick={posterAliments}
+            <ActionAvecConfirmationConnexion
+              action={{ type: 'poster' }}
+              typeCompte="1"
+              label="Poster"
+              message="Pour poster ces aliments, vous devez vous connecter. Cela confirmera l'ajout de ces aliments. Voulez-vous continuer ?"
+              messageSiConnecté="Voulez-vous confirmer la publication de ces aliments ?"
+              onAction={posterAliments}
               disabled={!état || alimentsÀPublier.length === 0}
               className="rounded-full bg-green-800 px-6 py-2 font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50"
-            >
-              Poster
-            </button>
+            />
           </div>
         </div>
       </section>

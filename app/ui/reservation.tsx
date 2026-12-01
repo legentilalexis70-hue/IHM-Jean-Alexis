@@ -4,6 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import type { AlimentType } from '@/app/lib/aliments';
 import { réserverAliment } from '@/app/lib/aliments-store';
+import ActionAvecConfirmationConnexion from '@/app/ui/action-avec-confirmation-connexion';
 import { getAlimentBorderClass } from '@/app/ui/aliment-bordure';
 
 interface ProduitAssocie {
@@ -45,16 +46,17 @@ export default function Reservation({
 
   return (
     <>
-      <button
-        type="button"
-        onClick={() => {
+      <ActionAvecConfirmationConnexion
+        action={{ type: 'réserver', alimentId }}
+        typeCompte="2"
+        label="Réserver"
+        message="Pour réserver cet aliment, vous devez vous connecter. Cela confirmera la réservation de cet aliment. Voulez-vous continuer ?"
+        onAction={() => {
           setErreur('');
           setEstOuverte(true);
         }}
         className="rounded-xl bg-green-600 px-6 py-3 text-lg font-semibold text-white shadow-sm transition hover:bg-green-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-green-700"
-      >
-        Réserver
-      </button>
+      />
       {erreur && (
         <p role="alert" className="mt-2 text-red-700">
           {erreur}

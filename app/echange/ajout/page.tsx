@@ -24,7 +24,7 @@ const alimentsConnus = [...aliments, ...aliments_déposés, ...aliments_réserv�
 
 export default function Page() {
   return (
-    <main className="relative flex min-h-screen flex-col px-6 py-36 md:px-12 lg:px-20">
+    <main className="relative flex min-h-screen flex-col px-6 pt-8 pb-36 md:px-12 lg:px-20">
       <h1
         className={`${intelOneMono.className} text-left text-[clamp(2.5rem,5vw,65px)] font-bold leading-tight text-green-800`}
       >
