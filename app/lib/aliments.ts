@@ -20,7 +20,7 @@ export interface ModificationAlimentHistorique {
 const aliments: AlimentData[] = [
   {
     id: 1,
-    name: 'Chou fleur',
+    name: 'Choux-fleurs',
     type: 'Fruit et Légume',
     imageSrc: '/chou-fleur-mignon.png',
     imageAlt: 'Chou-fleur',
@@ -33,7 +33,7 @@ const aliments: AlimentData[] = [
   },
   {
     id: 2,
-    name: 'haricots verts',
+    name: 'Haricots verts',
     type: 'Fruit et Légume',
     attributes: [
       { label: 'Location', value: 'CS215' },
@@ -44,7 +44,7 @@ const aliments: AlimentData[] = [
   },
   {
     id: 3,
-    name: 'Chou fleur',
+    name: 'Choux-fleurs',
     type: 'Fruit et Légume',
     imageSrc: '/chou-fleur-mignon.png',
     imageAlt: 'Chou-fleur',
@@ -57,7 +57,7 @@ const aliments: AlimentData[] = [
   },
   {
     id: 4,
-    name: 'Pates',
+    name: 'Pâtes',
     type: 'Féculent',
     attributes: [
       { label: 'Location', value: 'CN224' },
