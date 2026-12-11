@@ -2,11 +2,11 @@ import type { AlimentType } from '@/app/lib/aliments';
 
 export function getAlimentBorderClass(type?: AlimentType): string {
   switch (type) {
-    case 'Fruit et Légume':
+    case 'Fruits et Légumes':
       return 'border-green-500';
-    case 'Féculent':
+    case 'Féculents':
       return 'border-yellow-500';
-    case 'Viande':
+    case 'Viandes':
       return 'border-red-500';
     case 'Autre':
     default:
@@ -16,11 +16,11 @@ export function getAlimentBorderClass(type?: AlimentType): string {
 
 export function getAlimentBackgroundClass(type?: AlimentType): string {
   switch (type) {
-    case 'Fruit et Légume':
+    case 'Fruits et Légumes':
       return 'bg-green-500 text-white';
-    case 'Féculent':
+    case 'Féculents':
       return 'bg-yellow-500 text-gray-900';
-    case 'Viande':
+    case 'Viandes':
       return 'bg-red-500 text-white';
     case 'Autre':
     default:
@@ -30,11 +30,11 @@ export function getAlimentBackgroundClass(type?: AlimentType): string {
 
 export function getAlimentTextClass(type?: AlimentType): string {
   switch (type) {
-    case 'Fruit et Légume':
+    case 'Fruits et Légumes':
       return 'text-green-500';
-    case 'Féculent':
+    case 'Féculents':
       return 'text-yellow-600';
-    case 'Viande':
+    case 'Viandes':
       return 'text-red-500';
     case 'Autre':
     default:

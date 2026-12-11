@@ -12,9 +12,9 @@ const intelOneMono = Intel_One_Mono({
 });
 
 const typesAliment: AlimentType[] = [
-  'Fruit et Légume',
-  'Féculent',
-  'Viande',
+  'Fruits et Légumes',
+  'Féculents',
+  'Viandes',
   'Autre',
 ];
 
