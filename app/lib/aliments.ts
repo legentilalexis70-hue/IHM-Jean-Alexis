@@ -1,4 +1,4 @@
-export type AlimentType = 'Fruit et Légume' | 'Féculent' | 'Viande' | 'Autre';
+export type AlimentType = 'Fruits et Légumes' | 'Féculents' | 'Viandes' | 'Autre';
 
 export interface AlimentData {
   id: number;
@@ -20,8 +20,8 @@ export interface ModificationAlimentHistorique {
 const aliments: AlimentData[] = [
   {
     id: 1,
-    name: 'Chou fleur',
-    type: 'Fruit et Légume',
+    name: 'Choux-fleurs',
+    type: 'Fruits et Légumes',
     imageSrc: '/chou-fleur-mignon.png',
     imageAlt: 'Chou-fleur',
     attributes: [
@@ -33,8 +33,8 @@ const aliments: AlimentData[] = [
   },
   {
     id: 2,
-    name: 'haricots verts',
-    type: 'Fruit et Légume',
+    name: 'Haricots verts',
+    type: 'Fruits et Légumes',
     attributes: [
       { label: 'Location', value: 'CS215' },
       { label: 'Etat', value: '' },
@@ -44,8 +44,8 @@ const aliments: AlimentData[] = [
   },
   {
     id: 3,
-    name: 'Chou fleur',
-    type: 'Fruit et Légume',
+    name: 'Choux-fleurs',
+    type: 'Fruits et Légumes',
     imageSrc: '/chou-fleur-mignon.png',
     imageAlt: 'Chou-fleur',
     attributes: [
@@ -57,8 +57,8 @@ const aliments: AlimentData[] = [
   },
   {
     id: 4,
-    name: 'Pates',
-    type: 'Féculent',
+    name: 'Pâtes',
+    type: 'Féculents',
     attributes: [
       { label: 'Location', value: 'CN224' },
       { label: 'Etat', value: '' },
@@ -69,7 +69,7 @@ const aliments: AlimentData[] = [
   {
     id: 5,
     name: 'Patates',
-    type: 'Féculent',
+    type: 'Féculents',
     attributes: [
       { label: 'Location', value: 'AS2' },
       { label: 'Etat', value: '' },
@@ -80,7 +80,7 @@ const aliments: AlimentData[] = [
   {
     id: 6,
     name: 'Poulet',
-    type: 'Viande',
+    type: 'Viandes',
     attributes: [
       { label: 'Location', value: 'AS2' },
       { label: 'Etat', value: '' },
@@ -102,7 +102,7 @@ const aliments: AlimentData[] = [
   {
     id: 10,
     name: 'Pommes',
-    type: 'Fruit et Légume',
+    type: 'Fruits et Légumes',
     attributes: [
       { label: 'Location', value: 'CN224' },
       { label: 'Quantité', value: '4 pièces' },
@@ -114,7 +114,7 @@ export const aliments_déposés: AlimentData[] = [
   {
     id: 5,
     name: 'Patates',
-    type: 'Féculent',
+    type: 'Féculents',
     attributes: [
       { label: 'Location', value: 'AS2' },
       { label: 'Etat', value: '' },
@@ -128,7 +128,7 @@ export const aliments_réservés: AlimentData[] = [
   {
     id: 8,
     name: 'Boeuf',
-    type: 'Viande',
+    type: 'Viandes',
     attributes: [
       { label: 'Location', value: 'AS2' },
       { label: 'Etat', value: '' },
@@ -139,7 +139,7 @@ export const aliments_réservés: AlimentData[] = [
   {
     id: 9,
     name: 'Riz',
-    type: 'Féculent',
+    type: 'Féculents',
     attributes: [
       { label: 'Location', value: 'AS2' },
       { label: 'Etat', value: '' },
