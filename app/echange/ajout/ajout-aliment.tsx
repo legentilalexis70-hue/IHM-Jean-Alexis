@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import posthog from 'posthog-js';
 import type {
   AlimentData,
   AlimentType,
@@ -58,6 +59,7 @@ export default function AjoutAliment({
     setErreurSuppression('');
     try {
       enregistrerModificationsHistorique([{ id, liste }]);
+      posthog.capture('aliment_removed', { aliment_id: id });
       actualiser();
     } catch (error) {
       setErreurSuppression(
@@ -70,6 +72,10 @@ export default function AjoutAliment({
     setErreurPublication('');
     try {
       publierAlimentsDéposés();
+      posthog.capture('aliments_published', {
+        aliments_count: alimentsÀPublier.length,
+        after_login: false,
+      });
       actualiser();
     } catch (error) {
       setErreurPublication(
@@ -100,6 +106,7 @@ export default function AjoutAliment({
         quantite: String(données.get('quantite') ?? ''),
         etat: String(données.get('etat') ?? ''),
       });
+      posthog.capture('aliment_added', { aliment_type: type });
       actualiser();
       event.currentTarget.reset();
       setNom('');
