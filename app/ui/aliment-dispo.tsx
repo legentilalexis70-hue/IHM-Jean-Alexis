@@ -22,7 +22,7 @@ export default function AlimentDispo({
     >
       <span className="text-lg font-semibold text-gray-900">{name}</span>
       <span className="text-lg text-gray-700">
-        {nombreDisponible} disponible{nombreDisponible === 1 ? '' : 's'}
+        {nombreDisponible} offre{nombreDisponible === 1 ? '' : 's'} disponible{nombreDisponible === 1 ? '' : 's'}
       </span>
     </Link>
   );
