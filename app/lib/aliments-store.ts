@@ -135,7 +135,7 @@ function fusionnerGraines(
 }
 
 export function lireEtatAliments(): EtatAliments {
-  const données = window.localStorage.getItem(CLE_STOCKAGE);
+  const données = window.sessionStorage.getItem(CLE_STOCKAGE);
   const grainesActuelles = etatInitial();
   if (données === null) {
     sauvegarderEtatAliments(grainesActuelles, grainesActuelles);
@@ -178,7 +178,7 @@ export function lireEtatAliments(): EtatAliments {
 }
 
 function sauvegarderEtatAliments(état: EtatAliments, graines = etatInitial()) {
-  window.localStorage.setItem(CLE_STOCKAGE, JSON.stringify({ état, graines }));
+  window.sessionStorage.setItem(CLE_STOCKAGE, JSON.stringify({ état, graines }));
 }
 
 export function réserverAliment(id: number): EtatAliments | null {

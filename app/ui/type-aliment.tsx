@@ -8,7 +8,7 @@ interface TypeAlimentProps {
 export default function TypeAliment({ type }: TypeAlimentProps) {
   return (
     <h2
-      className={`text-xl font-semibold ${getAlimentTextClass(type)}`}
+      className={`text-3xl font-semibold ${getAlimentTextClass(type)}`}
     >
       {type ?? 'Type non défini'}
     </h2>

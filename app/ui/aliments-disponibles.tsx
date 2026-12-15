@@ -32,18 +32,20 @@ export default function AlimentsDisponibles() {
         {types.map((type) => (
           <section key={type ?? 'non-defini'} className="flex w-full flex-col items-start gap-4">
             <TypeAliment type={type} />
-            {alimentsUniques
-              .filter((aliment) => aliment.type === type)
-              .map((aliment) => (
-                <AlimentDispo
-                  key={aliment.name}
-                  name={aliment.name}
-                  type={aliment.type}
-                  nombreDisponible={
-                    état.disponibles.filter((item) => item.name === aliment.name).length
-                  }
-                />
-              ))}
+            <div className="flex w-full flex-wrap items-stretch gap-3">
+              {alimentsUniques
+                .filter((aliment) => aliment.type === type)
+                .map((aliment) => (
+                  <AlimentDispo
+                    key={aliment.name}
+                    name={aliment.name}
+                    type={aliment.type}
+                    nombreDisponible={
+                      état.disponibles.filter((item) => item.name === aliment.name).length
+                    }
+                  />
+                ))}
+            </div>
           </section>
         ))}
         {alimentsUniques.length === 0 && (

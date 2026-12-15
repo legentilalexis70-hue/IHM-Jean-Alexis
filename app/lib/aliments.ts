@@ -108,6 +108,160 @@ const aliments: AlimentData[] = [
       { label: 'Quantité', value: '4 pièces' },
     ],
   },
+  {
+    id: 11,
+    name: 'Tomates',
+    type: 'Fruit et Légume',
+    attributes: [
+      { label: 'Location', value: 'CN224' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'acheté il y a 2 jours' },
+      { label: 'Quantité', value: '500g' },
+    ],
+  },
+  {
+    id: 12,
+    name: 'Carottes',
+    type: 'Fruit et Légume',
+    attributes: [
+      { label: 'Location', value: 'CS215' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'acheté il y a 3 jours' },
+      { label: 'Quantité', value: '4 pièces' },
+    ],
+  },
+  {
+    id: 13,
+    name: 'Courgettes',
+    type: 'Fruit et Légume',
+    attributes: [
+      { label: 'Location', value: 'BS3' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'acheté hier' },
+      { label: 'Quantité', value: '2 pièces' },
+    ],
+  },
+  {
+    id: 14,
+    name: 'Riz',
+    type: 'Féculent',
+    attributes: [
+      { label: 'Location', value: 'CN224' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'à consommer de préférence avant 2027' },
+      { label: 'Quantité', value: '1kg' },
+    ],
+  },
+  {
+    id: 15,
+    name: 'Lentilles',
+    type: 'Féculent',
+    attributes: [
+      { label: 'Location', value: 'AS2' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'à consommer de préférence avant 2027' },
+      { label: 'Quantité', value: '500g' },
+    ],
+  },
+  {
+    id: 16,
+    name: 'Œufs',
+    type: 'Autre',
+    attributes: [
+      { label: 'Location', value: 'CS215' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'à consommer avant le 20/12/2026' },
+      { label: 'Quantité', value: '6 pièces' },
+    ],
+  },
+  {
+    id: 17,
+    name: 'Poires',
+    type: 'Fruit et Légume',
+    attributes: [
+      { label: 'Location', value: 'CN224' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'achetées hier' },
+      { label: 'Quantité', value: '3 pièces' },
+    ],
+  },
+  {
+    id: 18,
+    name: 'Poivrons',
+    type: 'Fruit et Légume',
+    attributes: [
+      { label: 'Location', value: 'BS3' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'achetés il y a 2 jours' },
+      { label: 'Quantité', value: '2 pièces' },
+    ],
+  },
+  {
+    id: 19,
+    name: 'Oignons',
+    type: 'Fruit et Légume',
+    attributes: [
+      { label: 'Location', value: 'CS215' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'achetés il y a 4 jours' },
+      { label: 'Quantité', value: '4 pièces' },
+    ],
+  },
+  {
+    id: 20,
+    name: 'Quinoa',
+    type: 'Féculent',
+    attributes: [
+      { label: 'Location', value: 'CN224' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'à consommer de préférence avant 2027' },
+      { label: 'Quantité', value: '400g' },
+    ],
+  },
+  {
+    id: 21,
+    name: 'Semoule',
+    type: 'Féculent',
+    attributes: [
+      { label: 'Location', value: 'AS2' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'à consommer de préférence avant 2027' },
+      { label: 'Quantité', value: '500g' },
+    ],
+  },
+  {
+    id: 22,
+    name: 'Dinde',
+    type: 'Viande',
+    attributes: [
+      { label: 'Location', value: 'AS2' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'à consommer avant le 18/12/2026' },
+      { label: 'Quantité', value: '2 escalopes' },
+    ],
+  },
+  {
+    id: 23,
+    name: 'Fromage',
+    type: 'Autre',
+    attributes: [
+      { label: 'Location', value: 'CS215' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'à consommer avant le 22/12/2026' },
+      { label: 'Quantité', value: '200g' },
+    ],
+  },
+  {
+    id: 24,
+    name: 'Yaourts',
+    type: 'Autre',
+    attributes: [
+      { label: 'Location', value: 'CN224' },
+      { label: 'Etat', value: '' },
+      { label: 'Peremption', value: 'à consommer avant le 21/12/2026' },
+      { label: 'Quantité', value: '4 pots' },
+    ],
+  },
 
 ]
 export const aliments_déposés: AlimentData[] = [
