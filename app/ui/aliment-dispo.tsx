@@ -18,9 +18,9 @@ export default function AlimentDispo({
   return (
     <Link
       href={`/echange/vente/${encodeURIComponent(nameId)}`}
-      className={`flex w-full max-w-4xl flex-wrap items-center justify-between gap-x-8 gap-y-3 rounded-xl border-2 ${getAlimentBorderClass(type)} bg-white p-5 shadow-sm transition hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`}
+      className={`flex min-w-36 flex-col items-center gap-2 rounded-xl border-2 ${getAlimentBorderClass(type)} bg-white px-7 py-5 text-center shadow-sm transition hover:bg-gray-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600`}
     >
-      <span className="text-lg font-semibold text-gray-900">{name}</span>
+      <span className="text-2xl font-semibold text-gray-900">{name}</span>
       <span className="text-lg text-gray-700">
         {nombreDisponible} disponible{nombreDisponible === 1 ? '' : 's'}
       </span>
