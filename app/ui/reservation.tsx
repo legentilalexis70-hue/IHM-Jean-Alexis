@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import posthog from 'posthog-js';
 import type { AlimentType } from '@/app/lib/aliments';
 import { réserverAliment } from '@/app/lib/aliments-store';
 import ActionAvecConfirmationConnexion from '@/app/ui/action-avec-confirmation-connexion';
@@ -37,6 +38,10 @@ export default function Reservation({
       if (!réserverAliment(alimentId)) {
         throw new Error('Cet aliment n’est plus disponible.');
       }
+      posthog.capture('aliment_reserved', {
+        aliment_id: alimentId,
+        after_login: false,
+      });
       return true;
     } catch (error) {
       setErreur(error instanceof Error ? error.message : 'La réservation a échoué.');

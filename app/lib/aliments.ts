@@ -57,7 +57,7 @@ const aliments: AlimentData[] = [
   },
   {
     id: 4,
-    name: 'Pâtes',
+    name: 'Pates',
     type: 'Féculents',
     attributes: [
       { label: 'Location', value: 'CN224' },
@@ -111,7 +111,7 @@ const aliments: AlimentData[] = [
   {
     id: 11,
     name: 'Tomates',
-    type: 'Fruit et Légume',
+    type: 'Fruits et Légumes',
     attributes: [
       { label: 'Location', value: 'CN224' },
       { label: 'Etat', value: '' },
@@ -122,7 +122,7 @@ const aliments: AlimentData[] = [
   {
     id: 12,
     name: 'Carottes',
-    type: 'Fruit et Légume',
+    type: 'Fruits et Légumes',
     attributes: [
       { label: 'Location', value: 'CS215' },
       { label: 'Etat', value: '' },
@@ -133,7 +133,7 @@ const aliments: AlimentData[] = [
   {
     id: 13,
     name: 'Courgettes',
-    type: 'Fruit et Légume',
+    type: 'Fruits et Légumes',
     attributes: [
       { label: 'Location', value: 'BS3' },
       { label: 'Etat', value: '' },
@@ -144,7 +144,7 @@ const aliments: AlimentData[] = [
   {
     id: 14,
     name: 'Riz',
-    type: 'Féculent',
+    type: 'Féculents',
     attributes: [
       { label: 'Location', value: 'CN224' },
       { label: 'Etat', value: '' },
@@ -155,7 +155,7 @@ const aliments: AlimentData[] = [
   {
     id: 15,
     name: 'Lentilles',
-    type: 'Féculent',
+    type: 'Féculents',
     attributes: [
       { label: 'Location', value: 'AS2' },
       { label: 'Etat', value: '' },
@@ -177,7 +177,7 @@ const aliments: AlimentData[] = [
   {
     id: 17,
     name: 'Poires',
-    type: 'Fruit et Légume',
+    type: 'Fruits et Légumes',
     attributes: [
       { label: 'Location', value: 'CN224' },
       { label: 'Etat', value: '' },
@@ -188,7 +188,7 @@ const aliments: AlimentData[] = [
   {
     id: 18,
     name: 'Poivrons',
-    type: 'Fruit et Légume',
+    type: 'Fruits et Légumes',
     attributes: [
       { label: 'Location', value: 'BS3' },
       { label: 'Etat', value: '' },
@@ -199,7 +199,7 @@ const aliments: AlimentData[] = [
   {
     id: 19,
     name: 'Oignons',
-    type: 'Fruit et Légume',
+    type: 'Fruits et Légumes',
     attributes: [
       { label: 'Location', value: 'CS215' },
       { label: 'Etat', value: '' },
@@ -210,7 +210,7 @@ const aliments: AlimentData[] = [
   {
     id: 20,
     name: 'Quinoa',
-    type: 'Féculent',
+    type: 'Féculents',
     attributes: [
       { label: 'Location', value: 'CN224' },
       { label: 'Etat', value: '' },
@@ -221,7 +221,7 @@ const aliments: AlimentData[] = [
   {
     id: 21,
     name: 'Semoule',
-    type: 'Féculent',
+    type: 'Féculents',
     attributes: [
       { label: 'Location', value: 'AS2' },
       { label: 'Etat', value: '' },
@@ -232,7 +232,7 @@ const aliments: AlimentData[] = [
   {
     id: 22,
     name: 'Dinde',
-    type: 'Viande',
+    type: 'Viandes',
     attributes: [
       { label: 'Location', value: 'AS2' },
       { label: 'Etat', value: '' },

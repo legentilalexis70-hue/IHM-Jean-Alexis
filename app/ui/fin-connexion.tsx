@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import posthog from 'posthog-js';
 import { terminerConnexion } from '@/app/lib/action-apres-connexion';
 
 interface FinConnexionProps {
@@ -19,7 +20,12 @@ export default function FinConnexion({
   function terminer() {
     setErreur('');
     try {
-      window.location.assign(terminerConnexion(destination));
+      const destinationFinale = terminerConnexion(destination);
+      posthog.capture('login_completed', {
+        form: label,
+        destination: destinationFinale,
+      });
+      window.location.assign(destinationFinale);
     } catch (error) {
       setErreur(error instanceof Error ? error.message : 'La connexion a échoué.');
     }

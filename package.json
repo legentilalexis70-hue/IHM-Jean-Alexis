@@ -7,6 +7,10 @@
   },
   "dependencies": {
     "@heroicons/react": "^2.2.0",
+    "@opentelemetry/api-logs": "^0.203.0",
+    "@opentelemetry/exporter-logs-otlp-http": "^0.203.0",
+    "@opentelemetry/resources": "^2.0.1",
+    "@opentelemetry/sdk-logs": "^0.203.0",
     "@tailwindcss/forms": "^0.5.10",
     "autoprefixer": "10.4.20",
     "bcrypt": "^5.1.1",
@@ -14,6 +18,7 @@
     "next": "latest",
     "next-auth": "5.0.0-beta.25",
     "postcss": "8.5.1",
+    "posthog-js": "1",
     "postgres": "^3.4.6",
     "react": "latest",
     "react-dom": "latest",
