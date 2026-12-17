@@ -1,5 +1,6 @@
 'use client';
 
+import posthog from 'posthog-js';
 import { publierAlimentsDéposés, réserverAliment } from '@/app/lib/aliments-store';
 
 export type ActionApresConnexion =
@@ -73,12 +74,20 @@ export function terminerConnexion(destinationParDéfaut: string): string {
 
   let destination: string;
   if (action.type === 'poster') {
-    publierAlimentsDéposés();
+    const nombreAliments = publierAlimentsDéposés().déposés.length;
+    posthog.capture('aliments_published', {
+      aliments_count: nombreAliments,
+      after_login: true,
+    });
     destination = '/echange/ajout';
   } else {
     if (!réserverAliment(action.alimentId)) {
       throw new Error('Cet aliment n’est plus disponible.');
     }
+    posthog.capture('aliment_reserved', {
+      aliment_id: action.alimentId,
+      after_login: true,
+    });
     destination = '/echange/vente';
   }
 

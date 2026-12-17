@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import posthog from 'posthog-js';
 import type {
   AlimentData,
   ListeAlimentHistorique,
@@ -40,6 +41,11 @@ export default function HistoriqueAliments() {
     try {
       if (modifications.length > 0) {
         enregistrerModificationsHistorique(modifications);
+        posthog.capture('history_changes_saved', {
+          changes_count: modifications.length,
+          removed_count: modifications.filter((m) => m.liste === 'déposés').length,
+          restored_count: modifications.filter((m) => m.liste === 'réservés').length,
+        });
       }
 
       const referent = document.referrer;
